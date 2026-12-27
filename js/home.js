@@ -101,7 +101,7 @@ const arrange = f => {
     t.classList.toggle("is-wide", f === "film" || f === "mascots" || i === 0 || (f === "all" && i < 5));
     const still = typeof c === "string", n0 = still ? c : c[phone ? 1 : s === 12 ? 0 : s === 6 ? 2 : 1] || c[1], src = still ? `media/img/${c}.webp` : `media/${n0}`;
     t.classList.toggle("is-still", still);
-    t.classList.toggle("is-whole", !still && !byId[t.dataset.id].mark && (s >= 6 || t.classList.contains("is-wide")));      // films are never cropped
+    t.classList.toggle("is-whole", !still && !byId[t.dataset.id].mark && (s >= 6 || f === "product" || t.classList.contains("is-wide")));      // films are never cropped
     im.classList.toggle("drift", still);
     if (t._src === src) return;
     t._src = src;

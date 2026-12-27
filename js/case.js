@@ -21,7 +21,7 @@ Z.snap = box => {
 };
 // Where a clicked link's picture stands on screen: centre, size and lean
 const grab = a => {
-  const box = $(".strip__m,.tile__m,.next__m", a);
+  const box = $(a.matches(".next.is-whole") && wide.matches && innerWidth > innerHeight * .95 ? ".next__p" : ".strip__m,.tile__m,.next__m", a);
   if (!box) return null;
   if (a.closest(".tile")) gsap.set(a, { rotationX: 0, rotationY: 0 });
   const r = box.getBoundingClientRect(), at = { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height, a: 0 };
@@ -54,7 +54,7 @@ const page = p => {
     <div class="case__b"><p class="lead">${esc(p.brief)}</p>${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}
     ${p.sections.map(s => `<section>${s.title ? `<h3 data-rise>${esc(s.title)}</h3>` : ""}${s.text ? `<p>${esc(s.text)}</p>` : ""}${s.rows.map(r => `<div class="row">${r.map(piece).join("")}</div>`).join("")}</section>`).join("")}</div>
     <div class="more"><p>Want something like this for your business?</p><a class="btn" href="#contact" data-from data-magnet>Start a project like this</a></div>
-    <a class="next${next.mark ? " is-mark" : ""}" href="#${next.id}" data-cursor="Next"${next.at ? ` style="--at:${next.at}"` : ""}><div class="next__m"><div class="next__p">${loops(heroOf(next), ' loading="lazy"')}</div></div><span class="next__t"><small>Next project</small><b>${esc(next.title)}</b></span></a>`;
+    <a class="next${next.mark ? " is-mark" : ""}${next.whole ? " is-whole" : ""}" href="#${next.id}" data-cursor="Next"${next.at ? ` style="--at:${next.at}"` : ""}><div class="next__m"><div class="next__p">${loops(heroOf(next), ' loading="lazy"')}</div></div><span class="next__t"><small>Next project</small><b>${esc(next.title)}</b></span></a>`;
 };
 let cur = null, origin = null, pending = null, tl = null, ctx = null, eye = null, from = "";
 const hidden = [];

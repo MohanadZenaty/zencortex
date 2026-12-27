@@ -242,6 +242,7 @@ html.is-paused .drift{animation-play-state:paused}
 .tile[data-s="6"] .tile__m{aspect-ratio:1232/1088}
 .tile[data-s="4"] .tile__m{aspect-ratio:4/5}
 .tile.is-mark .tile__m,.grid[data-f=branding] .tile .tile__m{aspect-ratio:1}
+.grid[data-f=product] .tile .tile__m{aspect-ratio:9/16;width:min(100%,48.4svh)}
 
 @media(min-width:900px) and (min-aspect-ratio:19/10){
   .tile[data-s="12"] a{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,2.6vw,68px);align-items:end}
@@ -414,6 +415,7 @@ dialog::backdrop{background:none}
 .next__m,.next__p{position:absolute;inset:0}
 .next__m{overflow:hidden}
 .next__p{inset:-9% 0}
+@media(min-width:900px) and (min-aspect-ratio:19/20){.next.is-whole .next__p{inset:0 0 auto auto;height:100%;aspect-ratio:16/9;max-width:100%;transform:none!important}}
 .next__p img,.next__p video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 50%)}
 .next__p video{opacity:0;transition:opacity .4s}
 .next__p video.is-live{opacity:1}
@@ -489,7 +491,8 @@ dialog::backdrop{background:none}
   .tile.is-wide{grid-column:span 12}
   .tile.is-wide .tile__m,.grid[data-f=branding] .tile.is-wide .tile__m{aspect-ratio:4/5}
   .tile.is-wide.is-whole .tile__m{aspect-ratio:9/16}
-  .grid[data-f=packaging] .tile:not(.is-wide) .tile__m,.grid[data-f=product] .tile:not(.is-wide) .tile__m{aspect-ratio:4/5}
+  .grid[data-f=packaging] .tile:not(.is-wide) .tile__m{aspect-ratio:4/5}
+  .grid[data-f=product] .tile .tile__m{aspect-ratio:9/16;width:100%}
   .tile p{font-size:15px;line-height:1.4}
   .tile h3,.tile[data-s] h3{font-size:1.08rem;margin-top:12px}
   .tile.is-wide h3{font-size:1.4rem;font-stretch:122%}
