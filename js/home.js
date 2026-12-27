@@ -27,7 +27,8 @@ if (!calm) mm.add("(min-width:900px)", () => {
   const reel = $("#reel"), last = $("#reel-go"), line = $("#say"), END = 440, PAN = 196, GROW = 44;
   // the showreel is the last picture in the row: same height as the films, and it grows once it stands in the middle
   const size = () => $(".strip__m").offsetHeight / last.offsetHeight;
-  const travel = () => { const s = strips[5]; return wall.offsetLeft + s.offsetLeft + s.offsetWidth + (strips[1].offsetLeft - strips[0].offsetWidth) + last.offsetWidth * size() / 2 - W() / 2; };
+  const travel = () => { const s = strips[5]; return wall.offsetLeft + s.offsetLeft + s.offsetWidth + (strips[1].offsetLeft - strips[0].offsetLeft - strips[0].offsetWidth) + last.offsetWidth * size() / 2 - W() / 2; };
+  const drop = () => wall.offsetTop + $(".strip__m").offsetHeight / 2 - open.offsetHeight / 2;                                   // in squarer windows the row stands below the middle
   const seen = () => { const w = W() - wall.offsetLeft; strips.forEach(s => s.tabIndex = s.offsetLeft + s.offsetWidth <= w + 2 ? 0 : -1); };
   let step = "", warm = false;
   const state = s => {
@@ -49,7 +50,7 @@ if (!calm) mm.add("(min-width:900px)", () => {
     .to(".hero__copy>p", { x: () => -W() * .26, duration: 36, stagger: 3, ease: "power2.in" }, 1)
     .fromTo(last, { x: () => travel() }, { x: 0, duration: PAN }, 0);
   // 2. the showreel grows out of the row and pushes the films away
-  tl.fromTo(last, { scale: () => size() }, { scale: 1, duration: GROW, ease: "power2.inOut" }, PAN - 6)
+  tl.fromTo(last, { scale: () => size(), y: () => drop() }, { scale: 1, y: 0, duration: GROW, ease: "power2.inOut" }, PAN - 6)
     .to(wall, { x: () => -travel() - W() * .5, duration: GROW, ease: "power2.inOut" }, PAN)
     .fromTo(".reel__t", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 24, ease: "power2.out", immediateRender: true }, PAN + GROW - 12);
   // 3. the line comes back from the right and brings the statement
@@ -264,6 +265,7 @@ const look = () => {
   hud.classList.remove("is-slim"); clearTimeout(slim); if (scrollY > 40) slim = setTimeout(() => hud.classList.add("is-slim"), 1500);      // it speaks while the page moves, then steps aside
   const y = scrollY, max = root.scrollHeight - innerHeight;
   prog.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+  bar.classList.toggle("is-top", y < 8);
   if (Math.abs(y - last) > 6) { bar.classList.toggle("is-up", y > last && y > innerHeight * .5); last = y; }
   const at = parts.filter(p => p.el.getBoundingClientRect().top < innerHeight * .55).pop() || null;
   const pinned = root.classList.contains("pinned"), t = y / innerHeight;

@@ -33,10 +33,13 @@
 <script src="js/form.js" defer></script>
 </head>
 <body>
-<script>document.documentElement.style.setProperty("--W", document.body.clientWidth + "px")</script>
+<script>
+// Before the first paint: the exact page width, and how many whole films stand side by side in a squarer window
+(window.fitRow = () => { const s = document.documentElement.style, W = document.body.clientWidth, g = Math.min(56, Math.max(18, W * .034)); s.setProperty("--W", W + "px"); s.setProperty("--fit", Math.max(2, Math.ceil((W - g) / ((innerHeight - (innerWidth > 1180 ? 316 : 338)) * .5625 + 12) - .14))); })();
+</script>
 <a class="skip" href="#work">Skip to the work</a>
 
-<header class="bar" id="bar">
+<header class="bar is-top" id="bar">
   <a class="bar__logo" href="#top"><img src="media/brand/logo.svg" alt="ZENCORTEX, back to top" width="609" height="100"></a>
   <nav class="glass" aria-label="Main">
     <a href="#work">Work</a>
