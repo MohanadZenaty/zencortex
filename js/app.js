@@ -6,7 +6,8 @@ const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;          // 
 const fine = matchMedia("(hover:hover) and (pointer:fine)").matches && !calm; // mouse or trackpad
 const wide = matchMedia("(min-width:900px)");
 root.classList.toggle("calm", calm);
-new ResizeObserver(fitRow).observe(document.body); addEventListener("resize", fitRow);                    // see the top of index.html
+const fit = window.fitRow || (() => root.style.setProperty("--W", document.body.clientWidth + "px"));                  // see the top of index.html
+new ResizeObserver(fit).observe(document.body); addEventListener("resize", fit);
 
 /* ---------- Living loops: a film downloads when it reaches the screen, plays while it is there and rests otherwise ---------- */
 let off = calm;
