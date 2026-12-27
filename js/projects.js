@@ -1,8 +1,9 @@
 // Every project on the site. Order here is the order in the case-study "next" link.
 // hero:   the living loop at the top of the project page, [wide screens, phones]
 // at:     the point that must stay in view when a very wide screen crops the loop
-// covers: what the project shows in the grid under each filter. Two loops = [wide tile, tall tile], one name = a still from media/img.
+// covers: what the project shows in the grid under each filter. Loops = [full-width card, phone card, half-width card], one name = a still from media/img.
 //         Leave a filter out and the project does not appear under it.
+// whole:  the loop is a row of vertical films, so very wide screens show it whole instead of cropping it.
 // lamp:   logo artwork that is lit by the pointer, [project page, grid tile]
 // rows: each row is laid out edge to edge at the pieces' own proportions (r = width / height), so nothing is cropped.
 {
@@ -16,9 +17,10 @@ window.PROJECTS = [
     client: "Street-food restaurant, Lod",
     brief: "A new kumpir shop was about to open and needed a face. We put the baked potato in a suit, gave him sunglasses and a moustache, then built the crew, the neon city and the shopfront around him.",
     made: ["Logo and shop sign", "Six characters", "Launch films", "Boxes, bags and cups", "Window, banner and counter graphics"],
-    at: "50% 36%",
-    hero: ["wide/kumpiro-bag", "loop/wall-bag"],
-    covers: { all: ["wide/kumpiro-bag", "loop/wall-bag"], branding: "k-logo", mascots: ["wide/kumpiro-bag", "loop/wall-corn"], film: ["wide/kumpiro-bag", "loop/wall-bag"], packaging: ["loop/tile-packs", "loop/tile-packs"], product: "k-table" },
+    at: "50% 40%",
+    whole: true,
+    hero: ["wide/kumpiro-trio", "loop/wall-bag"],
+    covers: { all: ["wide/kumpiro-trio", "loop/wall-bag"], branding: "k-logo", mascots: ["wide/kumpiro-trio", "loop/wall-corn"], film: ["wide/kumpiro-trio", "loop/wall-bag"], packaging: ["loop/tile-packs", "loop/tile-packs"], product: "k-table" },
     sections: [
       { title: "On film", text: "The delivery bag ad, a talking introduction and a day in the shop with the whole crew.", rows: [
         [film("kumpiro-bag", "The bag ad", true), film("kumpiro-meet", "Meet Mr. Kumpiro", true), film("kumpiro-crew", "The crew at work", false), img("k-booth", 0.5524, "A waffle and a crepe in suits sharing a table under a neon Mr. Kumpiro sign")]
@@ -44,8 +46,9 @@ window.PROJECTS = [
     brief: "JANA was selling with catalogue photos. The aim was to sell the feeling of the room instead: a warmer mark, a character to speak for the brand and a styled bedroom for every design.",
     made: ["Stitched cotton logo", "Brand mascot", "13 styled product scenes", "Brand films", "Sale campaigns"],
     at: "50% 30%",
+    whole: true,
     hero: ["wide/jana", "loop/wall-jana"],
-    covers: { all: ["wide/jana", "loop/wall-jana"], branding: "j-logo", mascots: ["wide/jana", "loop/wall-jana"], film: ["wide/jana", "loop/wall-jana"], packaging: "j-sale", product: ["loop/tile-jana", "loop/tile-jana"] },
+    covers: { all: ["wide/jana", "loop/tile-jana", "loop/duo-jana"], branding: "j-logo", mascots: ["wide/jana", "loop/wall-jana", "loop/duo-jana"], film: ["wide/jana", "loop/tile-jana", "loop/duo-jana"], packaging: "j-sale", product: ["loop/tile-jana", "loop/tile-jana"] },
     sections: [
       { title: "On film", text: "Seven bedrooms joined into one unbroken camera move, and the story of the logo from the cotton field to the needle.", rows: [
         [film("jana-one-take", "Seven rooms, one take", false), img("j-das01", 1, "Teal velvet bedding in a charcoal bedroom with the lit JANA logo on the wall"), film("jana-cotton", "From the field to the stitch", false)]
@@ -70,8 +73,9 @@ window.PROJECTS = [
     brief: "Al-Ferdous Institute teaches Hebrew to Arabic speakers, in class and over Zoom. Pupils come for the teacher, so we made her the lead character and gave her a school to stand in.",
     made: ["Seal and logo", "3D character", "39-second launch film", "Posters and stories"],
     at: "50% 34%",
+    whole: true,
     hero: ["wide/hebrew-by-ferdous", "loop/wall-ferdous"],
-    covers: { all: ["wide/hebrew-by-ferdous", "loop/tile-ferdous"], branding: "f-logo", mascots: ["wide/hebrew-by-ferdous", "loop/tile-ferdous"], film: ["wide/hebrew-by-ferdous", "loop/tile-ferdous"], packaging: "f-2026" },
+    covers: { all: ["wide/hebrew-by-ferdous", "loop/tile-ferdous", "loop/duo-ferdous"], branding: "f-logo", mascots: ["wide/hebrew-by-ferdous", "loop/tile-ferdous", "loop/duo-ferdous"], film: ["wide/hebrew-by-ferdous", "loop/tile-ferdous", "loop/duo-ferdous"], packaging: "f-2026" },
     sections: [
       { rows: [
         [film("ferdous-reel", "Launch film", true), img("f-logo", 1, "Hebrew by Ferdous seal in navy and rose gold: book, pen and graduation cap"), img("f-char", 0.5524, "The teacher as a 3D character in an embroidered black abaya")],
@@ -87,8 +91,9 @@ window.PROJECTS = [
     note: "Concept work. Not commissioned by or affiliated with the brand shown.",
     made: ["Concept and direction", "30-second vertical film", "Sound"],
     at: "50% 44%",
+    whole: true,
     hero: ["wide/lipstick-film", "loop/wall-lipstick"],
-    covers: { all: ["wide/lipstick-film", "loop/tile-lipstick"], film: ["wide/lipstick-film", "loop/tile-lipstick"], product: ["loop/wall-lipstick", "loop/wall-lipstick"] },
+    covers: { all: ["wide/lipstick-film", "loop/tile-lipstick", "loop/duo-lipstick"], film: ["wide/lipstick-film", "loop/tile-lipstick", "loop/duo-lipstick"], product: ["loop/wall-lipstick", "loop/wall-lipstick"] },
     sections: [
       { rows: [
         [film("lipstick", "One lipstick, four sets", true), img("l-1", 0.5625, "Model in green satin applying lipstick on a pink set"), img("l-2", 0.5625, "Close-up of glossy pink lips and the lipstick"), img("l-3", 0.5625, "Model in pink glasses and headscarf on a blue set")]
@@ -102,8 +107,9 @@ window.PROJECTS = [
     brief: "An original character and the world he waits in: one ceramic mask, one dark coat, one room above the city.",
     made: ["Character design", "Set design", "Teaser film"],
     at: "50% 40%",
+    whole: true,
     hero: ["wide/masked-man", "loop/wall-masked"],
-    covers: { all: ["wide/masked-man", "loop/tile-masked"], mascots: ["wide/masked-man", "loop/tile-masked"], film: ["wide/masked-man", "loop/tile-masked"] },
+    covers: { all: ["wide/masked-man", "loop/tile-masked", "loop/duo-masked"], mascots: ["wide/masked-man", "loop/tile-masked", "loop/duo-masked"], film: ["wide/masked-man", "loop/tile-masked", "loop/duo-masked"] },
     sections: [
       { rows: [
         [film("masked-man", "Teaser", false), img("m-room", 1.777, "Wood-panelled corner office at dusk with a marble desk and an empty lit frame")],

@@ -6,13 +6,15 @@ const swift = k => { const s = k * k * (3 - 2 * k); return s + (1 - (1 - k) ** 4
 const TAN = .364, mix = (a, b, k) => a + (b - a) * k;
 
 /* ---------- Opening scene ---------- */
-const open = $("#open"), strips = $$(".strip"), films = strips.map(s => live($("video", s))), reelV = live($(".reel__v video")), wins = $$(".win");
+const open = $("#open"), wall = $("#wall"), strips = $$(".strip"), films = strips.map(s => live($("video", s))), reelV = live($(".reel__v video")), wins = $$(".win");
 split($("#say-t"), "wd");
 const words = $$("#say-t .wd, #say-t .win");
 wins.forEach(w => live($("video", w)));
 // a small window in the sentence opens from its middle; the film inside keeps its width
 const openWin = (w, k) => { w.style.transform = `skewX(-20deg) scaleX(${k})`; $("video", w).style.transform = `scaleX(${1 / k}) skewX(20deg)`; };
-reelV.addEventListener("loadedmetadata", () => { reelV.currentTime = 2.1; }, { once: true });    // first sight of the reel: the sketch turning into the neon sign
+reelV.addEventListener("loadedmetadata", () => { reelV.currentTime = 3.6; }, { once: true });    // first sight of the reel: the neon sign, the same picture as its poster
+// the films further along the row get their first picture as soon as the page has loaded
+addEventListener("load", () => films.forEach(v => { if (v.dataset.poster) v.poster = v.dataset.poster; }));
 
 const label = $("#hud-s");
 let place = "";
@@ -21,79 +23,68 @@ const say = t => { if (t !== place) { place = t; label.textContent = t; } };
 const mm = gsap.matchMedia();
 if (!calm) mm.add("(min-width:900px)", () => {
   root.classList.add("pinned");
-  const W = () => document.body.clientWidth, L = () => open.offsetHeight * .182, half = () => W() / 2 + L() + 34;
-  const wall = $("#wall"), reel = $("#reel"), line = $("#say");
-  let step = "";
+  const W = () => document.body.clientWidth, L = () => open.offsetHeight * .182;
+  const reel = $("#reel"), last = $("#reel-go"), line = $("#say"), END = 440, PAN = 196, GROW = 44;
+  // the showreel is the last picture in the row: same height as the films, and it grows once it stands in the middle
+  const size = () => $(".strip__m").offsetHeight / last.offsetHeight;
+  const travel = () => { const s = strips[5]; return wall.offsetLeft + s.offsetLeft + s.offsetWidth + (strips[1].offsetLeft - strips[0].offsetWidth) + last.offsetWidth * size() / 2 - W() / 2; };
+  const seen = () => { const w = W() - wall.offsetLeft; strips.forEach(s => s.tabIndex = s.offsetLeft + s.offsetWidth <= w + 2 ? 0 : -1); };
+  let step = "", warm = false;
   const state = s => {
-    const t = s.progress * 400;
-    films.forEach((v, i) => v._wait = t > 166 || (i < 3 && t < 1));
-    reelV._wait = t < 82 || t > 288;
-    wins.forEach(w => $("video", w)._wait = t < 236);
-    const now = [t > 166, t > 78 && t < 288, t > 203].join();
-    if (now !== step) { step = now; open.style.visibility = t > 166 ? "hidden" : ""; reel.style.visibility = t > 78 && t < 288 ? "visible" : ""; line.style.visibility = t > 203 ? "visible" : ""; }
+    const t = s.progress * END;
+    if (t > 1 && !warm) { warm = true; films.forEach(v => { if (!v._src) { v.preload = "auto"; v._src = v.src = v.dataset.src; } }); }      // the rest of the row loads with the first scroll
+    films.forEach(v => v._wait = t > PAN + GROW);
+    reelV._wait = t < 70 || t > 346;
+    wins.forEach(w => $("video", w)._wait = t < 294);
+    const now = [t > PAN + GROW, t > 60 && t < 346, t > 261].join();
+    if (now !== step) { step = now; open.style.visibility = t > PAN + GROW ? "hidden" : ""; reel.style.visibility = t > 60 && t < 346 ? "visible" : ""; line.style.visibility = t > 261 ? "visible" : ""; }
     sync();
   };
-  const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: "#top", start: "top top", end: "bottom bottom", scrub: true, invalidateOnRefresh: true, onUpdate: state, onRefresh: state } });
-  // 1. the dark half leaves with the line and the rest of the wall appears
-  tl.to("#cover", { x: () => -half(), duration: 74, ease: "power1.inOut" }, 0)
-    .to("#h1 .w", { x: () => -W() * .56, duration: 50, stagger: 1.5, ease: "power2.in" }, 0)
-    .to(".hero__copy>p", { x: () => -W() * .5, duration: 52, stagger: 4, ease: "power2.in" }, 2);
-  // 2. the wall parts, outer films first, and the showreel comes through the gaps
-  [0, 1, 2].forEach(i => tl.to(strips[i], { x: () => -half() * 1.04, duration: 62, ease: "power2.inOut" }, 80 + i * 9).to(strips[5 - i], { x: () => half() * 1.04, duration: 62, ease: "power2.inOut" }, 80 + i * 9));
-  tl.fromTo(".reel__v", { scale: 1.24 }, { scale: 1, duration: 88, ease: "power1.out" }, 78)
-    .fromTo(".reel__s", { opacity: .7 }, { opacity: 0, duration: 62 }, 82)
-    .fromTo(".reel__t", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 26, ease: "power2.out", immediateRender: true }, 146);
+  const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: "#top", start: "top top", end: "bottom bottom", scrub: true, invalidateOnRefresh: true, onUpdate: state, onRefresh: s => { seen(); state(s); } } });
+  // 1. the row travels, every film passes whole; the words and the line leave with it
+  tl.to(wall, { x: () => -travel(), duration: PAN }, 0)
+    .to("#cover", { x: () => -travel(), duration: PAN }, 0)
+    .to(".hero__copy", { x: () => -travel(), duration: PAN }, 0)
+    .to("#h1 .w", { x: () => -W() * .3, duration: 34, stagger: 1.2, ease: "power2.in" }, 0)
+    .to(".hero__copy>p", { x: () => -W() * .26, duration: 36, stagger: 3, ease: "power2.in" }, 1)
+    .fromTo(last, { x: () => travel() }, { x: 0, duration: PAN }, 0);
+  // 2. the showreel grows out of the row and pushes the films away
+  tl.fromTo(last, { scale: () => size() }, { scale: 1, duration: GROW, ease: "power2.inOut" }, PAN - 6)
+    .to(wall, { x: () => -travel() - W() * .5, duration: GROW, ease: "power2.inOut" }, PAN)
+    .fromTo(".reel__t", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 24, ease: "power2.out", immediateRender: true }, PAN + GROW - 12);
   // 3. the line comes back from the right and brings the statement
-  tl.fromTo(".say__b", { x: () => W() + L() * 2 + 90 }, { x: 0, duration: 74, ease: "power1.inOut" }, 204)
-    .to(".reel__v", { x: () => -W() * .14, duration: 74, ease: "power1.inOut" }, 204)
-    .to(".reel__t", { x: () => -W() * .3, duration: 60, ease: "power1.in" }, 204)
-    .fromTo("#say-t", { x: () => W() * .3 }, { x: 0, duration: 92, ease: "power2.out" }, 214)
-    .to(words, { opacity: 1, duration: 9, stagger: 5.2 }, 246);
+  tl.fromTo(".say__b", { x: () => W() + L() * 2 + 90 }, { x: 0, duration: 74, ease: "power1.inOut" }, 262)
+    .to(".reel__v", { x: () => -W() * .14, duration: 74, ease: "power1.inOut" }, 262)
+    .to(".reel__t", { x: () => -W() * .3, duration: 60, ease: "power1.in" }, 262)
+    .fromTo("#say-t", { x: () => W() * .3 }, { x: 0, duration: 92, ease: "power2.out" }, 272)
+    .to(words, { opacity: 1, duration: 9, stagger: 5.2 }, 304);
   gsap.set(words, { opacity: 0 });
-  wins.forEach((w, i) => { const o = { k: .001 }, n = words.indexOf(w); openWin(w, .001); tl.to(o, { k: 1, duration: 22, ease: "power2.out", onUpdate: () => openWin(w, Math.max(.001, o.k)) }, 246 + n * 5.2); });
-  tl.to({}, { duration: Math.max(0, 400 - tl.duration()) });
-  return () => { root.classList.remove("pinned"); [open, reel, line].forEach(e => e.style.visibility = ""); wins.forEach(w => { w.style.transform = $("video", w).style.transform = ""; }); [...films, reelV, ...wins.map(w => $("video", w))].forEach(v => v._wait = false); };
+  wins.forEach((w, i) => { const o = { k: .001 }, n = words.indexOf(w); openWin(w, .001); tl.to(o, { k: 1, duration: 22, ease: "power2.out", onUpdate: () => openWin(w, Math.max(.001, o.k)) }, 304 + n * 5.2); });
+  tl.to({}, { duration: Math.max(0, END - tl.duration()) });
+  return () => { root.classList.remove("pinned"); strips.forEach(s => s.removeAttribute("tabindex")); [open, reel, line].forEach(e => e.style.visibility = ""); wins.forEach(w => { w.style.transform = $("video", w).style.transform = ""; }); [...films, reelV, ...wins.map(w => $("video", w))].forEach(v => v._wait = false); };
 });
 
-// Phones and tablets: one film fills the screen, the next is cut in along the line
+// Phones and tablets: the row is swiped by hand, and moves along by itself until somebody touches it
 mm.add("(max-width:899px)", () => {
-  const order = [3, 4, 5, 2, 0];
-  let at = 0, timer = 0;
-  strips.forEach((s, i) => { s.classList.toggle("is-on", i === 3); films[i]._wait = i !== 3; });
-  sync();
-  const cut = () => {
-    const i = order[at], j = order[(at + 1) % order.length], a = strips[i], b = strips[j], v = films[j];
-    if (!films[i]._in || Z.off() || Z.hold.page || document.hidden) return;
-    v._wait = false; tick(v);
-    const run = () => {
-      if (wide.matches) return;
-      at = (at + 1) % order.length;
-      const d = root.clientWidth + open.offsetHeight * TAN, t = { duration: 1200, easing: "cubic-bezier(.76,0,.18,1)" };
-      b.classList.add("is-in");
-      $(".strip__m", b).animate([{ transform: `translateX(${d}px) skewX(-20deg)` }, { transform: "translateX(0px) skewX(-20deg)" }], t);
-      v.animate([{ transform: `translateX(-50%) translateX(${-d}px) skewX(20deg)` }, { transform: "translateX(-50%) translateX(0px) skewX(20deg)" }], t).onfinish = () => {
-        b.classList.add("is-on"); b.classList.remove("is-in"); a.classList.remove("is-on"); films[i]._wait = true; tick(films[i]);
-      };
-    };
-    v.readyState > 2 ? run() : v.addEventListener("playing", run, { once: true });
-  };
-  if (!calm) timer = setInterval(cut, 4600);
-  if (!calm) {
-    gsap.fromTo(words, { opacity: .14 }, { opacity: 1, ease: "none", duration: 1, stagger: .5, scrollTrigger: { trigger: "#say", start: "top 58%", end: "bottom 84%", scrub: true } });
-    wins.forEach(w => { const o = { k: .001 }; openWin(w, .001); gsap.to(o, { k: 1, ease: "power2.out", onUpdate: () => openWin(w, Math.max(.001, o.k)), scrollTrigger: { trigger: w, start: "top 84%", end: "top 54%", scrub: true } }); });
-    gsap.fromTo(".reel__v", { scale: 1.2 }, { scale: 1, ease: "none", scrollTrigger: { trigger: "#reel", start: "top bottom", end: "center center", scrub: true } });
-  }
-  return () => { clearInterval(timer); strips.forEach(s => s.classList.remove("is-on", "is-in")); films.forEach(v => v._wait = false); wins.forEach(w => { w.style.transform = $("video", w).style.transform = ""; }); };
+  if (calm) return;
+  let way = 1, mine = false;
+  const take = () => { mine = true; }, touch = ["touchstart", "pointerdown", "wheel", "focusin"];
+  touch.forEach(e => wall.addEventListener(e, take, { passive: true }));
+  const timer = setInterval(() => {
+    if (mine || Z.off() || Z.hold.page || document.hidden || wall.getBoundingClientRect().bottom < 120) return;
+    const max = wall.scrollWidth - wall.clientWidth, x = wall.scrollLeft;
+    way = x >= max - 4 ? -1 : x <= 4 ? 1 : way;
+    wall.scrollTo({ left: x + way * (strips[1].offsetLeft - strips[0].offsetLeft), behavior: "smooth" });
+  }, 4200);
+  gsap.fromTo(words, { opacity: .14 }, { opacity: 1, ease: "none", duration: 1, stagger: .5, scrollTrigger: { trigger: "#say", start: "top 58%", end: "bottom 84%", scrub: true } });
+  wins.forEach(w => { const o = { k: .001 }; openWin(w, .001); gsap.to(o, { k: 1, ease: "power2.out", onUpdate: () => openWin(w, Math.max(.001, o.k)), scrollTrigger: { trigger: w, start: "top 84%", end: "top 54%", scrub: true } }); });
+  gsap.fromTo(".reel__v", { scale: 1.2 }, { scale: 1, ease: "none", scrollTrigger: { trigger: "#reel", start: "top bottom", end: "center center", scrub: true } });
+  return () => { clearInterval(timer); touch.forEach(e => wall.removeEventListener(e, take)); wall.scrollLeft = 0; wins.forEach(w => { w.style.transform = $("video", w).style.transform = ""; }); };
 });
-
-if (fine) {
-  const lean = strips.map(s => gsap.quickTo($(".strip__p", s), "x", { duration: 1.2, ease: "power3" }));
-  open.addEventListener("pointermove", e => { const k = e.clientX / innerWidth - .5; lean.forEach((f, i) => f(-k * (14 + (i % 3) * 6))); }, { passive: true });
-}
 
 /* ---------- Project grid: every tile is alive while it is on screen ---------- */
 const grid = $("#grid"), tiles = $$(".tile"), count = $("#count");
-const PATTERN = { 4: [7, 5, 5, 7], 5: [12, 7, 5, 5, 7], 11: [12, 7, 5, 5, 7, 4, 4, 4, 4, 4, 4] };   // everything else sits three to a row; always fills twelve columns
+const PATTERN = { 4: [12, 6, 6, 12], 5: [12, 6, 6, 6, 6], 11: [12, 6, 6, 6, 6, 4, 4, 4, 4, 4, 4] };   // everything else sits three to a row; always fills twelve columns
 const FIT = { "k-logo": ["contain", "50% 50%", "#000"], "f-2026": ["cover", "50% 28%"], "j-sale": ["cover", "50% 12%"] };             // stills that need their own framing
 const part = t => t._p ??= { a: $("a", t), m: $(".tile__m", t), n: $(".tile__in", t), p: $(".tile__p", t), v: live($("video", t)), i: $("img", t), c: $(".tile__c", t), k: byId[t.dataset.id].covers };
 tiles.forEach(t => { const { m, a } = part(t), s = document.createElement("i"); s.className = "sheen"; m.append(s); m.classList.add("cut"); reveal(m); part(t).s = s; t.classList.toggle("is-mark", !!byId[t.dataset.id].mark); });
@@ -107,8 +98,9 @@ const arrange = f => {
     const s = t.dataset.s = PATTERN[shown.length]?.[i] || 4, { k, v, i: im, n } = part(t), c = k[f];
     // phones: films get the full width, logos sit in pairs
     t.classList.toggle("is-wide", f === "film" || f === "mascots" || i === 0 || (f === "all" && i < 5));
-    const still = typeof c === "string", n0 = still ? c : c[!phone && s >= 7 ? 0 : 1], src = still ? `media/img/${c}.webp` : `media/${n0}`;
+    const still = typeof c === "string", n0 = still ? c : c[phone ? 1 : s === 12 ? 0 : s === 6 ? 2 : 1] || c[1], src = still ? `media/img/${c}.webp` : `media/${n0}`;
     t.classList.toggle("is-still", still);
+    t.classList.toggle("is-whole", !still && !byId[t.dataset.id].mark && (s >= 6 || t.classList.contains("is-wide")));      // films are never cropped
     im.classList.toggle("drift", still);
     if (t._src === src) return;
     t._src = src;
@@ -116,7 +108,6 @@ const arrange = f => {
     im.src = still ? src : src + ".webp";
     const [fit, at, field] = still && FIT[c] || ["cover", "50% 50%"];
     im.style.objectFit = fit; im.style.objectPosition = still ? at : ""; n.style.background = field || "";
-    t.style.setProperty("--at", s >= 7 && byId[t.dataset.id].at || "50% 50%");
     v.classList.remove("is-live"); v._wait = still;
     if (!still) v.dataset.src = Z.file(n0);
     tick(v);
@@ -238,10 +229,11 @@ range.addEventListener("input", () => { touched = true; gsap.killTweensOf(pos); 
 
 /* ---------- Services: each line shows what it means ---------- */
 const rows = $$("#svc li"), peek = $("#peek");
+const shape = n => ({ "tile-amr-gonim": 1, "tile-packs": .8 })[n] || .5625;       // the preview takes the proportions of its film, so nothing is cut off
 rows.forEach(li => {
   reveal(li);
   const h = $("h3", li); h.dataset.rise = ""; split(h); reveal(h);
-  const b = document.createElement("span"); b.className = "svc__v"; b.setAttribute("aria-hidden", "true");
+  const b = document.createElement("span"); b.className = "svc__v"; b.setAttribute("aria-hidden", "true"); b.style.aspectRatio = shape(li.dataset.loop);
   b.innerHTML = `<video data-src="media/loop/${li.dataset.loop}.mp4" data-poster="media/loop/${li.dataset.loop}.webp" muted loop playsinline preload="none"></video>`;
   if (!fine) { li.append(b); Z.lazy(live($("video", b))); }
 });
@@ -249,9 +241,9 @@ if (fine) {
   peek.innerHTML = `<div class="peek__m"><div class="peek__n">${rows.map(li => `<video data-src="media/loop/${li.dataset.loop}.mp4" muted loop playsinline preload="none"></video>`).join("")}</div></div>`;
   const vs = $$("video", peek).map(live), m = $(".peek__m", peek), n = $(".peek__n", peek), o = { k: .001 };
   const x = gsap.quickTo(peek, "x", { duration: .55, ease: "power3" }), y = gsap.quickTo(peek, "y", { duration: .55, ease: "power3" }), turn = gsap.quickTo(peek, "rotation", { duration: .6, ease: "power3" });
-  const set = () => { m.style.transform = `skewX(-20deg) scaleX(${o.k})`; n.style.transform = `scaleX(${1 / o.k}) skewX(20deg)`; };
+  const set = () => { const a = 20 * (1 - o.k); m.style.transform = `skewX(${-a}deg) scaleX(${o.k})`; n.style.transform = `scaleX(${1 / o.k}) skewX(${a}deg)`; };      // the line opens into an upright picture
   vs.forEach(v => v._wait = true); set();
-  const show = i => { vs.forEach((v, j) => { v._wait = j !== i; v.classList.toggle("is-now", j === i); tick(v); }); };
+  const show = i => { if (i >= 0) { const r = shape(rows[i].dataset.loop), h = Math.sqrt(104000 / r); peek.style.width = h * r + "px"; peek.style.height = h + "px"; peek.style.marginTop = -h * .55 + "px"; } vs.forEach((v, j) => { v._wait = j !== i; v.classList.toggle("is-now", j === i); tick(v); }); };
   let px = 0;
   rows.forEach((li, i) => li.addEventListener("pointerenter", e => {
     if (peek.style.visibility !== "visible") { gsap.set(peek, { x: e.clientX, y: e.clientY }); x(e.clientX, e.clientX); y(e.clientY, e.clientY); px = e.clientX; }
@@ -275,7 +267,7 @@ const look = () => {
   if (Math.abs(y - last) > 6) { bar.classList.toggle("is-up", y > last && y > innerHeight * .5); last = y; }
   const at = parts.filter(p => p.el.getBoundingClientRect().top < innerHeight * .55).pop() || null;
   const pinned = root.classList.contains("pinned"), t = y / innerHeight;
-  say(at ? at.n : pinned ? (t < .1 ? "Scroll" : t < 1.1 ? "Films" : t < 2.5 ? "Showreel" : "The idea") : "Scroll");
+  say(at ? at.n : pinned ? (t < .06 ? "Scroll" : t < 1.6 ? "Films" : t < 2.95 ? "Showreel" : "The idea") : "Scroll");
   hud.classList.toggle("is-off", at?.s === "#contact");
   if (at !== now) {
     now = at;

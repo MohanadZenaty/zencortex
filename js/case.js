@@ -21,11 +21,10 @@ Z.snap = box => {
 };
 // Where a clicked link's picture stands on screen: centre, size and lean
 const grab = a => {
-  const strip = a.matches(".strip"), box = strip ? a : $(".tile__m,.next__m", a);
+  const box = $(".strip__m,.tile__m,.next__m", a);
   if (!box) return null;
   if (a.closest(".tile")) gsap.set(a, { rotationX: 0, rotationY: 0 });
-  const r = box.getBoundingClientRect(), full = strip && !wide.matches;
-  const at = { x: full ? innerWidth / 2 : r.left + r.width / 2, y: r.top + r.height / 2, w: full ? innerWidth : r.width, h: r.height, a: strip && !full ? 20 : 0 };
+  const r = box.getBoundingClientRect(), at = { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height, a: 0 };
   const pic = Z.snap(box);
   if (pic) { pic.w = at.w + at.h * rad(at.a); pic.h = at.h; }
   return { el: a, at, pic };
@@ -50,7 +49,7 @@ const piece = m => m.t === "img"
   : `<button class="film cut" type="button" style="--r:${m.r}" data-film="${m.id}" data-title="${esc(m.title)}" data-sound="${m.sound ? 1 : ""}" data-cursor="${m.sound ? "Sound on" : "Full screen"}" aria-label="Watch ${esc(m.title)} full screen${m.sound ? ", with sound" : ""}"><img src="media/poster/${m.id}.webp" alt="" loading="lazy"><video data-src="media/live/${m.id}.mp4" muted loop playsinline preload="none"></video><span class="tag glass">${m.sound ? ico : ""}<span>${esc(m.title)}</span></span></button>`;
 const page = p => {
   const next = P[(P.indexOf(p) + 1) % P.length];
-  return `<header class="chero${p.mark ? " is-mark" : ""}" style="--at:${p.at || "50% 50%"}"><div class="chero__win"><div class="chero__in"><div class="chero__p">${loops(heroOf(p))}</div></div></div><i class="chero__s"></i>
+  return `<header class="chero${p.mark ? " is-mark" : ""}${p.whole ? " is-whole" : ""}" style="--at:${p.at || "50% 50%"}"><div class="chero__win"><div class="chero__in"><div class="chero__p">${loops(heroOf(p))}</div></div></div><i class="chero__s"></i>
     <div class="chero__c"><h2 id="case-title" tabindex="-1">${esc(p.title)}</h2><dl class="facts glass"><div><dt>Client</dt><dd>${esc(p.client)}</dd></div><div><dt>What we made</dt><dd><ul>${p.made.map(m => `<li>${esc(m)}</li>`).join("")}</ul></dd></div></dl></div></header>
     <div class="case__b"><p class="lead">${esc(p.brief)}</p>${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}
     ${p.sections.map(s => `<section>${s.title ? `<h3 data-rise>${esc(s.title)}</h3>` : ""}${s.text ? `<p>${esc(s.text)}</p>` : ""}${s.rows.map(r => `<div class="row">${r.map(piece).join("")}</div>`).join("")}</section>`).join("")}</div>
@@ -61,7 +60,7 @@ let cur = null, origin = null, pending = null, tl = null, ctx = null, eye = null
 const hidden = [];
 const hide = el => { if (el) { el.style.visibility = "hidden"; hidden.push(el); } };
 const unhide = () => hidden.splice(0).forEach(e => e.style.visibility = "");
-const picOf = el => el && (el.matches(".strip") ? $(".strip__m", el) : $(".tile__m", el));
+const picOf = el => el && $(".strip__m,.tile__m", el);
 
 // Scroll life inside an open project
 const wake = () => {
@@ -120,7 +119,7 @@ const show = async (p, src) => {
     .add(() => hero.classList.add("is-ready"), .46);
   if (!pic) return;
   if (!same) { tl.to(pic.el, { opacity: 0, duration: .4 }, .26); return; }
-  const drop = () => gsap.to(pic.el, { opacity: 0, duration: .2, onComplete: () => pic.el.remove() });      // same film: swap only once it is really running
+  const drop = () => { film.style.transition = "none"; film.classList.add("is-live"); gsap.to(pic.el, { opacity: 0, duration: .2, onComplete: () => pic.el.remove() }); };      // same film: swap only once it is really running
   film.addEventListener("seeked", () => film.requestVideoFrameCallback ? film.requestVideoFrameCallback(drop) : setTimeout(drop, 60), { once: true });
   setTimeout(() => pic.el.isConnected && drop(), 1800);
 };
@@ -256,7 +255,7 @@ cine.addEventListener("keydown", e => {
   awake();
 });
 addEventListener("resize", () => cine.open && fit()); document.addEventListener("fullscreenchange", () => cine.open && fit());
-$("#reel-go").addEventListener("click", () => openFilm({ id: "showreel-b", title: "Showreel", sound: true, r: 16 / 9, v: $(".reel__v video") }));
+$("#reel-go").addEventListener("click", () => openFilm({ id: "showreel-c", title: "Showreel", sound: true, r: 16 / 9, v: $(".reel__v video") }));
 
 /* ---------- Image viewer ---------- */
 const zoom = $("#zoom"), big = $("#zoom-img"), cap = $("#zoom-cap");

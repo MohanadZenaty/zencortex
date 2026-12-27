@@ -10,15 +10,18 @@ const size = () => root.style.setProperty("--W", document.body.clientWidth + "px
 size(); new ResizeObserver(size).observe(document.body);
 
 /* ---------- Living loops: a film downloads when it reaches the screen, plays while it is there and rests otherwise ---------- */
-let off = calm || !!navigator.connection?.saveData;
+let off = calm;
 const hold = { page: false, case: false }, all = new Set();
 const tick = v => {
   const go = v._in && !v._wait && !off && !document.hidden && !hold[v._g ??= v.closest("dialog") ? "case" : "page"];
   if (!go) { if (!v.paused) v.pause(); return; }
   if (v._src !== v.dataset.src) { v._src = v.src = v.dataset.src; v.muted = true; }
-  if (v.paused) v.play().catch(() => {});
+  if (v.paused) v.play().catch(e => e.name === "NotAllowedError" && ask());
 };
 const sync = () => all.forEach(tick);
+// Phones in power saving mode and some in-app browsers refuse to start a film before the first touch: start everything on that touch
+let asked = false;
+const ask = () => { if (asked) return; asked = true; ["touchend", "pointerup", "click", "keydown"].forEach(n => addEventListener(n, sync, { passive: true, capture: true })); };
 const io = new IntersectionObserver(es => es.forEach(e => { e.target._in = e.isIntersecting; tick(e.target); }), { rootMargin: "10% 0px" });
 const live = v => {
   if (all.has(v)) return v;
@@ -35,7 +38,7 @@ addEventListener("load", () => $$("video[data-poster]").forEach(lazy));
 
 // big screens get the sharper cut of the widescreen loops
 const xl = innerWidth * Math.min(devicePixelRatio, 1.5) >= 1800, file = n => `media/${n}${xl && n.startsWith("wide/") ? "-xl" : ""}.mp4`;
-const reelLoop = $(".reel__v video"); reelLoop.dataset.src = file("wide/reel-b");
+const reelLoop = $(".reel__v video"); reelLoop.dataset.src = file("wide/reel-c");
 
 const btn = $("#motion"), setMotion = on => {
   off = !on;
