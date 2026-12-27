@@ -103,7 +103,6 @@ dialog .cur{z-index:9}
 .strip:first-child b{display:none}
 .strip:focus-visible{outline:0}
 .strip:focus-visible .strip__m{outline:3px solid var(--cyan);outline-offset:-8px}
-.wall::after{content:"";position:absolute;inset:0;pointer-events:none}
 @media(hover:hover) and (min-width:900px){
   .strip__p{transition:opacity .5s}
   .wall:has(.strip:hover) .strip:not(:hover) .strip__p{opacity:.42}
@@ -199,6 +198,7 @@ h1{font-size:clamp(2.2rem,min(4.35vw,8.8svh),7rem);line-height:1;letter-spacing:
 .tile.is-still .tile__p{inset:0}
 .tile.is-still .tile__p video{display:none}
 .drift{animation:drift 13s ease-in-out infinite alternate}
+html.is-paused .drift{animation-play-state:paused}
 @keyframes drift{from{transform:scale(1.01)}to{transform:scale(1.09)}}
 .sheen{position:absolute;z-index:2;left:-300px;top:-300px;width:600px;height:600px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.2),rgba(255,255,255,0));opacity:0;transition:opacity .4s;pointer-events:none}
 .tile__c{transition:transform .5s var(--ease)}
