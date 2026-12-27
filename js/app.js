@@ -35,7 +35,7 @@ addEventListener("load", () => $$("video[data-poster]").forEach(lazy));
 
 // big screens get the sharper cut of the widescreen loops
 const xl = innerWidth * Math.min(devicePixelRatio, 1.5) >= 1800, file = n => `media/${n}${xl && n.startsWith("wide/") ? "-xl" : ""}.mp4`;
-const reelLoop = $(".reel__v video"); reelLoop.dataset.src = file("wide/reel");
+const reelLoop = $(".reel__v video"); reelLoop.dataset.src = file("wide/reel-b");
 
 const btn = $("#motion"), setMotion = on => {
   off = !on;
@@ -61,6 +61,7 @@ const top = el => typeof el === "number" ? el : Math.max(0, el.getBoundingClient
 const go = (el, now) => {
   const y = top(el), far = Math.abs(y - scrollY) / innerHeight;
   if (!lenis) { scrollTo({ top: y, behavior: now || calm ? "instant" : "smooth" }); ScrollTrigger.update(); return; }
+  lenis.resize();                                                                     // the page may have grown since it was last measured
   if (now) { lenis.scrollTo(y, { immediate: true, force: true }); ScrollTrigger.update(); return; }
   lenis.scrollTo(y, { duration: Math.min(2.2, .9 + far * .22), easing: k => k < .5 ? 8 * k ** 4 : 1 - (-2 * k + 2) ** 4 / 2, force: true });
 };

@@ -93,10 +93,10 @@ if (fine) {
 
 /* ---------- Project grid: every tile is alive while it is on screen ---------- */
 const grid = $("#grid"), tiles = $$(".tile"), count = $("#count");
-const PATTERN = { 3: [4, 4, 4], 4: [7, 5, 5, 7], 5: [12, 7, 5, 5, 7], 7: [4, 4, 4, 3, 3, 3, 3], 9: [12, 7, 5, 5, 7, 3, 3, 3, 3] };   // always fills twelve columns
+const PATTERN = { 4: [7, 5, 5, 7], 5: [12, 7, 5, 5, 7], 11: [12, 7, 5, 5, 7, 4, 4, 4, 4, 4, 4] };   // everything else sits three to a row; always fills twelve columns
 const FIT = { "k-logo": ["contain", "50% 50%", "#000"], "f-2026": ["cover", "50% 28%"], "j-sale": ["cover", "50% 12%"] };             // stills that need their own framing
 const part = t => t._p ??= { a: $("a", t), m: $(".tile__m", t), n: $(".tile__in", t), p: $(".tile__p", t), v: live($("video", t)), i: $("img", t), c: $(".tile__c", t), k: byId[t.dataset.id].covers };
-tiles.forEach(t => { const { m, a } = part(t), s = document.createElement("i"); s.className = "sheen"; m.append(s); m.classList.add("cut"); reveal(m); part(t).s = s; });
+tiles.forEach(t => { const { m, a } = part(t), s = document.createElement("i"); s.className = "sheen"; m.append(s); m.classList.add("cut"); reveal(m); part(t).s = s; t.classList.toggle("is-mark", !!byId[t.dataset.id].mark); });
 let filter = "all";
 const picks = f => tiles.filter(t => part(t).k[f]);
 const arrange = f => {

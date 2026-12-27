@@ -16,16 +16,16 @@ window.PROJECTS = [
     client: "Street-food restaurant, Lod",
     brief: "A new kumpir shop was about to open and needed a face. We put the baked potato in a suit, gave him sunglasses and a moustache, then built the crew, the neon city and the shopfront around him.",
     made: ["Logo and shop sign", "Six characters", "Launch films", "Boxes, bags and cups", "Window, banner and counter graphics"],
-    at: "50% 46%",
-    hero: ["wide/mr-kumpiro", "loop/wall-kumpiro"],
-    covers: { all: ["wide/mr-kumpiro", "loop/wall-kumpiro"], branding: "k-logo", mascots: ["wide/mr-kumpiro", "loop/wall-corn"], film: ["wide/mr-kumpiro", "loop/wall-kumpiro"], packaging: ["loop/tile-packs", "loop/tile-packs"], product: "k-table" },
+    at: "50% 36%",
+    hero: ["wide/kumpiro-bag", "loop/wall-bag"],
+    covers: { all: ["wide/kumpiro-bag", "loop/wall-bag"], branding: "k-logo", mascots: ["wide/kumpiro-bag", "loop/wall-corn"], film: ["wide/kumpiro-bag", "loop/wall-bag"], packaging: ["loop/tile-packs", "loop/tile-packs"], product: "k-table" },
     sections: [
-      { title: "On film", text: "An opening teaser, a talking introduction and a day in the shop with the whole crew.", rows: [
-        [film("kumpiro-opening", "Opening soon", true), film("kumpiro-meet", "Meet Mr. Kumpiro", true), film("kumpiro-crew", "The crew at work", false), img("k-booth", 0.5524, "A waffle and a crepe in suits sharing a table under a neon Mr. Kumpiro sign")]
+      { title: "On film", text: "The delivery bag ad, a talking introduction and a day in the shop with the whole crew.", rows: [
+        [film("kumpiro-bag", "The bag ad", true), film("kumpiro-meet", "Meet Mr. Kumpiro", true), film("kumpiro-crew", "The crew at work", false), img("k-booth", 0.5524, "A waffle and a crepe in suits sharing a table under a neon Mr. Kumpiro sign")]
       ] },
       { title: "The cast", text: "Six menu items, one dress code.", rows: [
         [img("k-cast", 2.2, "Six characters in suits and sunglasses: mac and cheese, corn, hot dog, the potato, crepe and waffle")],
-        [img("k-window", 0.978, "Five of the characters standing in a neon city at night, artwork for the shop window"), img("k-rider", 1, "Mr. Kumpiro riding a neon delivery motorcycle"), img("k-crew", 0.5524, "The characters lined up outside the shop")]
+        [img("k-window", 0.978, "Five of the characters standing in a neon city at night, artwork for the shop window"), img("k-face", 1, "Mr. Kumpiro in a suit and mirrored sunglasses at night, a still from the bag ad"), img("k-crew", 0.5524, "The characters lined up outside the shop")]
       ] },
       { title: "On the street", text: "Photographed after installation: the lit sign, the banner above the door and the counter wrap.", rows: [
         [img("k-sign", 0.996, "The lit Mr. Kumpiro sign and Hebrew banner above the shop door at night"), img("k-counterwrap", 1.835, "Food illustrations wrapped around the shop's serving counter")],
@@ -112,15 +112,18 @@ window.PROJECTS = [
     ]
   },
   {
-    id: "amr-gonim",
-    title: "Amr Gonim",
-    client: "Law office",
-    brief: "A monogram with weight. The initials, the scales and a column share one mark, shaped to sit on stone as well as on paper.",
-    made: ["Logo", "Building sign design"],
-    mark: true, lamp: ["amr-gonim-wide", "a-sign"],
-    hero: ["wide/amr-gonim", "loop/tile-amr-gonim"],
-    covers: { all: ["loop/tile-amr-gonim", "loop/tile-amr-gonim"], branding: ["loop/tile-amr-gonim", "loop/tile-amr-gonim"] },
-    sections: [{ rows: [[img("a-detail", 1.049, "Close-up of the monogram with gold scales and column"), img("a-sign", 1, "AG monogram and name in raised metal on a dark stone facade")]] }]
+    id: "assi-brothers",
+    title: "Assi Brothers",
+    client: "Electrical contractors",
+    brief: "A gold bolt splits a steel hexagon, with circuit lines, contacts and live arcs running around it. The brothers’ name stands underneath in solid metal, with the trade, electrical works, spelled out below it.",
+    made: ["Logo", "Hebrew lettering"],
+    mark: true, lamp: ["assi-brothers-wide", "e-lamp"],
+    hero: ["wide/assi-brothers", "loop/tile-assi-brothers"],
+    covers: { all: ["loop/tile-assi-brothers", "loop/tile-assi-brothers"], branding: ["loop/tile-assi-brothers", "loop/tile-assi-brothers"] },
+    sections: [{ rows: [
+      [img("e-detail1", 0.8502, "Close-up of the emblem: a gold lightning bolt through a steel and gold hexagon with glowing blue edges"), img("e-logo", 1, "Assi Brothers logo with the name and the words electrical works in Hebrew")],
+      [img("e-detail2", 3.4691, "Close-up of the gold Hebrew lettering")]
+    ] }]
   },
   {
     id: "shaymaa",
@@ -132,6 +135,20 @@ window.PROJECTS = [
     hero: ["wide/shaymaa", "loop/tile-shaymaa"],
     covers: { all: ["loop/tile-shaymaa", "loop/tile-shaymaa"], branding: ["loop/tile-shaymaa", "loop/tile-shaymaa"] },
     sections: [{ rows: [[img("s-detail", 0.889, "Close-up of the line drawing: woman, camera and letter S"), img("s-sign", 1, "Shaymaa Photography logo in a halo-lit circle on a brick wall")]] }]
+  },
+  {
+    id: "albaba",
+    title: "Albaba Auto Parts",
+    client: "Car spare parts shop, since 2010",
+    brief: "The shop’s line is “from the bolt to the car”, so the badge holds all of it: pistons, brake disc, wrenches, a spark plug and a coupe, set inside one gold gear.",
+    made: ["Logo badge", "Hebrew lettering"],
+    mark: true, lamp: ["albaba-wide", "b-lamp"],
+    hero: ["wide/albaba", "loop/tile-albaba"],
+    covers: { all: ["loop/tile-albaba", "loop/tile-albaba"], branding: ["loop/tile-albaba", "loop/tile-albaba"] },
+    sections: [{ rows: [
+      [img("b-detail1", 1.5008, "Close-up of the crossed pistons above a sports car and a brake disc"), img("b-logo", 1, "Albaba Auto Parts badge: a gold gear with the shop name and slogan in Hebrew")],
+      [img("b-detail2", 3.4775, "Close-up of the gold Hebrew name")]
+    ] }]
   },
   {
     id: "nafas-om-ibrahim",
@@ -146,6 +163,17 @@ window.PROJECTS = [
       [img("n-wall", 1.075, "Early direction painted on a brick wall framed with flowers"), img("n-logo", 1, "Nafas Om Ibrahim lettered in chocolate and caramel with a slice of cake")],
       [img("n-detail", 1.55, "Close-up of the cake, almond and vanilla blossom")]
     ] }]
+  },
+  {
+    id: "amr-gonim",
+    title: "Amr Gonim",
+    client: "Law office",
+    brief: "A monogram with weight. The initials, the scales and a column share one mark, shaped to sit on stone as well as on paper.",
+    made: ["Logo", "Building sign design"],
+    mark: true, lamp: ["amr-gonim-wide", "a-sign"],
+    hero: ["wide/amr-gonim", "loop/tile-amr-gonim"],
+    covers: { all: ["loop/tile-amr-gonim", "loop/tile-amr-gonim"], branding: ["loop/tile-amr-gonim", "loop/tile-amr-gonim"] },
+    sections: [{ rows: [[img("a-detail", 1.049, "Close-up of the monogram with gold scales and column"), img("a-sign", 1, "AG monogram and name in raised metal on a dark stone facade")]] }]
   },
   {
     id: "hinda",

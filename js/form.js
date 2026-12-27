@@ -41,9 +41,9 @@ compose();
 const social = (n, h, u) => ({ n, h: (h || "").replace(/^@/, ""), u });
 const S = [social("Instagram", C.instagram, "https://www.instagram.com/"), social("TikTok", C.tiktok, "https://www.tiktok.com/@")];
 const rows = [
-  ["WhatsApp", wa ? `+${wa}` : "+000 00 000 0000", wa && `https://wa.me/${wa}`],
+  ["WhatsApp", wa ? C.whatsapp.trim().replace(/^(?!\+)/, "+") : "+000 00 000 0000", wa && `https://wa.me/${wa}`],
   ["Email", mail || "hello@your-domain.com", mail && `mailto:${mail}`],
   ...S.filter((s, i) => s.h || i === 0).map(s => [s.n, s.h ? `@${s.h}` : "@your-handle", s.h && s.u + s.h])
 ];
-$("#direct").innerHTML = rows.map(([n, v, u]) => `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener"><b>${n}</b><span>${esc(v)}</span></a>` : `<div><b>${n}</b><span>${esc(v)}</span></div>`}</li>`).join("");
+$("#direct").innerHTML = rows.map(([n, v, u]) => `<li>${u ? `<a href="${esc(u)}" ${u.startsWith("http") ? `target="_blank" rel="noopener"` : ""}><b>${n}</b><span>${esc(v)}</span></a>` : `<div><b>${n}</b><span>${esc(v)}</span></div>`}</li>`).join("");
 }

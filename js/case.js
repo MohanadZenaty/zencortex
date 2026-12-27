@@ -256,7 +256,7 @@ cine.addEventListener("keydown", e => {
   awake();
 });
 addEventListener("resize", () => cine.open && fit()); document.addEventListener("fullscreenchange", () => cine.open && fit());
-$("#reel-go").addEventListener("click", () => openFilm({ id: "showreel", title: "Showreel", sound: true, r: 16 / 9, v: $(".reel__v video") }));
+$("#reel-go").addEventListener("click", () => openFilm({ id: "showreel-b", title: "Showreel", sound: true, r: 16 / 9, v: $(".reel__v video") }));
 
 /* ---------- Image viewer ---------- */
 const zoom = $("#zoom"), big = $("#zoom-img"), cap = $("#zoom-cap");
